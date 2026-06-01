@@ -1,0 +1,203 @@
+# Competition Instructions for LLM Use
+
+Source: Yandex Contest, contest 94540, "Gradient Growth", stage 2, students.
+Source pages inspected in the in-app browser:
+- Task A: https://official.contest.yandex.ru/contest/94540/problems/A/
+- Task B: https://official.contest.yandex.ru/contest/94540/problems/B/
+
+Language note:
+- The original competition instructions are in Russian.
+- This file is an English, structured restatement intended for an LLM to follow without ambiguity.
+- Preserve the original task names and file names exactly when producing submissions.
+
+## Contest Metadata
+
+Contest title:
+- "Градиент роста", 2-й этап, студенты
+
+Visible participant/login:
+- gr-stud-496
+
+Contest schedule:
+- Start: 20 May 2026, 10:00:00
+- Finish: 30 May 2026, 23:59:59
+- Duration: 10 days 13 hours
+
+Main contest pages:
+- Standings: /contest/94540/standings/
+- Problems: /contest/94540/problems/
+- Submissions: /contest/94540/submits/
+- Messages: /contest/94540/messages/
+
+## Overall Objective
+
+Build a forecast of RTO, meaning retail turnover ("розничный товарооборот"), for Pyaterochka stores for the next month.
+
+For this stage, the forecast target period is March 2025.
+
+Compared with the preliminary stage:
+- The same general forecasting task is used.
+- The forecast period is different: March 2025.
+- More data is available, including a longer store history and additional features.
+- Participants are expected to experiment more and may build more complex models.
+
+## Data
+
+Training/modeling data:
+- Available from Yandex Disk: https://disk.yandex.ru/d/wo0MyV-bNVhdmQ
+
+Data description:
+- Contains monthly RTO information for stores across the considered period.
+- Contains social/geographic characteristics for each store in table columns.
+- The column names are intended to be self-explanatory; the contest page does not provide detailed column-by-column documentation.
+
+Reference/demo notebook:
+- https://github.com/magnitofonov/2026-Spring---HSE-X5-Hackathon/blob/main/study_notebook_ml_demo.ipynb
+
+Sample reproducible solution notebook:
+- https://github.com/magnitofonov/2026-Spring---HSE-X5-Hackathon/blob/main/sample_solution.ipynb
+
+Submission template:
+- https://disk.yandex.ru/d/L2VlE4fSUkSBiQ
+
+Notebook and needed data for local reproduction of the sample solution:
+- https://disk.yandex.ru/d/YpHIDZtB5NdIEA
+
+## Task A: "Прогноз РТО магазина - Больше данных"
+
+Task A is the main prediction submission task.
+
+Status observed:
+- The page showed "Полное решение".
+- The latest visible score in the side menu was 90.52.
+- Remaining attempts shown on the page: 25.
+
+Required output file:
+- File name: test.csv
+- Format: CSV table.
+- Required columns, exactly:
+  - new_id: store identifier.
+  - rto: forecasted RTO for March 2025 for that store.
+- Expected number of data rows, excluding header: 18,657.
+- File size limit: 1 MB.
+
+Submission method:
+- Submit as a file in Task A.
+- Visible compiler/language setting: "(make) yandexdataschool".
+
+Attempt limit:
+- The task page says the number of submissions is limited to 100 attempts.
+- At inspection time, 25 attempts remained for Task A.
+
+Standings rule:
+- The standings/ranking are calculated from the points received for the latest uploaded solution.
+- Not the best historical solution: the latest uploaded solution determines the displayed result.
+
+## Evaluation Metric
+
+Metric: MAPE, mean absolute percentage error.
+
+Formula:
+MAPE = 100 * (1/n) * sum_{i=1 to n} |(y_pred_i - y_true_i) / y_true_i|
+
+Scoring:
+- Every uploaded forecast is evaluated and converted into points.
+- Lower MAPE gives more points.
+- Minimum points for a submission: 0.
+- Maximum points for a submission: 100.
+
+Point conversion formula:
+points = 100 * ((100 - min(MAPE, 100)) / 100)^2
+
+Interpretation:
+- If MAPE >= 100%, the score is 0 points.
+- If MAPE = 0%, the score is 100 points.
+- Compared with the preliminary stage, this formula gives increasing reward for each additional percentage point reduction in MAPE.
+- Example: reducing MAPE from 20% to 19% gives a larger point increase than reducing it from 21% to 20%.
+- Scores can be fractional and are rounded to two decimal places.
+
+Example scoring table:
+
+| Model | MAPE | Final points |
+|---|---:|---:|
+| model #1 | 120% | 0 |
+| model #2 | 80% | 20 |
+| model #3 | 21% | 62.41 |
+| model #4 | 20% | 64 |
+| model #5 | 19% | 65.61 |
+| perfect solution | 0% | 100 |
+
+## Critical Evaluation Warning
+
+During the competition, the metric is calculated only on part of the test set, not the entire test set.
+
+The final stage result will be calculated on the full test set and displayed after the competition ends.
+
+Implications for modeling:
+- A good score on the public/current subset does not guarantee a good score on the full test set.
+- Do not evaluate models only by the standings.
+- Use independent validation.
+- Avoid overfitting to the visible/public feedback.
+
+## Task B: "Посылка итогового решения"
+
+Task B is the final reproducibility submission task.
+
+Who must submit Task B:
+- Participants who claim or compete for a prize place in the final stage.
+
+Purpose:
+- It is not enough to upload good model predictions to Yandex Contest.
+- Participants must demonstrate how their submitted forecasts were obtained.
+
+Required deliverable:
+- A Jupyter notebook showing how the forecasts were produced.
+- Any accompanying files needed by the notebook.
+- These files must be placed in a folder on a cloud storage service.
+- Yandex Disk is suggested as an example.
+- The folder must be accessible by link.
+
+Notebook requirements:
+- It must show the list of Python libraries installed on the participant's computer and their versions.
+- It must fix a Random Seed to reduce randomness and allow organizers to reproduce the exact same solution.
+- If all notebook cells are executed sequentially, the notebook must generate a file with exactly the same forecast as the file uploaded to Task A.
+
+How to submit Task B:
+- Submit the cloud storage folder link as the answer to Task B.
+- Visible input method: text box.
+- Visible compiler/language setting: "(make) yandexdataschool".
+- Remaining attempts shown on the page: 100.
+
+Template:
+- A notebook template satisfying these requirements is available here:
+  https://github.com/magnitofonov/2026-Spring---HSE-X5-Hackathon/blob/main/sample_solution.ipynb
+
+## Practical Checklist for an LLM Assisting the Participant
+
+When helping produce the Task A submission:
+1. Load the provided data and understand column meanings from the actual table.
+2. Predict March 2025 RTO for every required store identifier.
+3. Create test.csv with exactly two columns: new_id and rto.
+4. Ensure the row count excluding the header is exactly 18,657.
+5. Ensure the file is under 1 MB.
+6. Validate locally using a robust split, not only public leaderboard feedback.
+7. Avoid leakage and overfitting to the public subset.
+8. Remember that the latest submitted solution determines standings.
+
+When helping produce the Task B reproducibility package:
+1. Create or update a Jupyter notebook that starts from the shared input data and builds the submitted predictions.
+2. Include Python library versions, for example with pip freeze, conda list, or an equivalent reproducible environment listing.
+3. Set all relevant random seeds: Python, NumPy, model libraries, and any framework-specific seeds.
+4. Ensure sequential execution from a clean state produces the identical Task A test.csv.
+5. Include all needed companion files in the shared cloud folder.
+6. Confirm that the cloud folder link is publicly accessible or accessible to organizers.
+7. Submit only the cloud folder link in Task B.
+
+## Non-Negotiable Constraints
+
+- Do not change the required CSV column names: new_id, rto.
+- Do not omit stores: expected data rows are 18,657.
+- Do not exceed the 1 MB file size limit for Task A.
+- Do not rely solely on the visible/public score for model selection.
+- Do not submit an unreproducible final solution if competing for a prize.
+- Do not forget that Task B must reproduce exactly the same predictions uploaded to Task A.

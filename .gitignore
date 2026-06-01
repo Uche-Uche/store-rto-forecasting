@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# Jupyter
+.ipynb_checkpoints/
+
+# CatBoost training artifacts
+catboost_info/
+
+# Local OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Large/local competition data.
+# Keep train_2.csv locally for reproducibility; check the competition data
+# license before publishing it to a public repository.
+train_2.csv
+
+# Smoke-test output
+smoke_submission.csv
