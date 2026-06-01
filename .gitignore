@@ -31,3 +31,10 @@ train_2.csv
 
 # Smoke-test output
 smoke_submission.csv
+candidate_public9055_transition_shape_blend_w30.csv
+test.csv
+
+# Local research/supporting materials not published to GitHub
+SOTA Research Papers for Store-Level Time Series Forecasting.pdf
+Time Series Forecasting Research Report gemini.docx
+yandex_contest_94540_llm_instructions.txt
